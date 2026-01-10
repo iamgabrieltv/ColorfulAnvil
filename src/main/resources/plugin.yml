@@ -1,0 +1,7 @@
+﻿name: ColorfulAnvil
+version: 1.0.0
+main: dev.iamgabriel.ColorfulAnvil.Plugin
+description: Allows for MiniMessage input to be used in Anvils
+author: iamgabrieltv
+website: https://github.com/iamgabrieltv/ColorfulAnvil
+api-version: 1.21.11
