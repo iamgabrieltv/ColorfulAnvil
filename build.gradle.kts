@@ -34,4 +34,5 @@ tasks.shadowJar {
         attributes["paperweight-mappings-namespace"] = "mojang"
     }
     relocate("org.bstats", project.group.toString())
+    minimize()
 }
