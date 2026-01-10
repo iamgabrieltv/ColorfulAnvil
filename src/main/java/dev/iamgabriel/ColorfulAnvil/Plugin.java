@@ -2,8 +2,15 @@ package dev.iamgabriel.ColorfulAnvil;
 
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
+import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.PrepareAnvilEvent;
+import org.bukkit.inventory.AnvilInventory;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
 import org.bukkit.plugin.java.JavaPlugin;
 
 public class Plugin extends JavaPlugin implements Listener {
@@ -11,5 +18,25 @@ public class Plugin extends JavaPlugin implements Listener {
     public void onEnable() {
         Bukkit.getPluginManager().registerEvents(this, this);
         getComponentLogger().info(Component.text("ColorfulAnvil has been enabled successfully!", NamedTextColor.GREEN));
+    }
+
+    @EventHandler
+    public void onPrepareAnvil(PrepareAnvilEvent event) {
+        AnvilInventory inventory = event.getInventory();
+        ItemStack result = inventory.getResult();
+
+        if (result != null && result.hasItemMeta()) {
+            ItemMeta meta = result.getItemMeta();
+
+            if (meta.hasCustomName()) {
+                Component customNameComponent = meta.customName();
+                String customName = PlainTextComponentSerializer.plainText().serialize(customNameComponent);
+                Component parsed = MiniMessage.miniMessage().deserialize(customName);
+
+                meta.customName(parsed);
+                result.setItemMeta(meta);
+                event.setResult(result);
+            }
+        }
     }
 }
