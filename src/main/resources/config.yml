@@ -1,0 +1,2 @@
+﻿enable-anvils: true # Enables usage of MiniMessage in anvils
+enable-chat: true # Enables usage of MiniMessage in chat messages

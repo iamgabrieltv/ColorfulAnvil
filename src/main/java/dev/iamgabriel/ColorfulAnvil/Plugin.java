@@ -30,29 +30,33 @@ public class Plugin extends JavaPlugin implements Listener {
 
     @EventHandler
     public void onPrepareAnvil(PrepareAnvilEvent event) {
-        AnvilInventory inventory = event.getInventory();
-        ItemStack result = inventory.getResult();
+        if (getConfig().getBoolean("enable-anvils")) {
+            AnvilInventory inventory = event.getInventory();
+            ItemStack result = inventory.getResult();
 
-        if (result != null && result.hasItemMeta()) {
-            ItemMeta meta = result.getItemMeta();
+            if (result != null && result.hasItemMeta()) {
+                ItemMeta meta = result.getItemMeta();
 
-            if (meta.hasCustomName()) {
-                Component customNameComponent = meta.customName();
-                String customName = PlainTextComponentSerializer.plainText().serialize(customNameComponent);
-                Component parsed = MiniMessage.miniMessage().deserialize(customName);
+                if (meta.hasCustomName()) {
+                    Component customNameComponent = meta.customName();
+                    String customName = PlainTextComponentSerializer.plainText().serialize(customNameComponent);
+                    Component parsed = MiniMessage.miniMessage().deserialize(customName);
 
-                meta.customName(parsed);
-                result.setItemMeta(meta);
-                event.setResult(result);
+                    meta.customName(parsed);
+                    result.setItemMeta(meta);
+                    event.setResult(result);
+                }
             }
         }
     }
 
     @EventHandler(priority = EventPriority.LOWEST) // Run first to allow other plugins to customize still
     public void onAsyncChat(AsyncChatEvent event) {
-        Component messageComponent = event.message();
-        String message = PlainTextComponentSerializer.plainText().serialize(messageComponent);
-        Component parsed = MiniMessage.miniMessage().deserialize(message);
-        event.message(parsed);
+        if (getConfig().getBoolean("enable-chat")) {
+            Component messageComponent = event.message();
+            String message = PlainTextComponentSerializer.plainText().serialize(messageComponent);
+            Component parsed = MiniMessage.miniMessage().deserialize(message);
+            event.message(parsed);
+        }
     }
 }
