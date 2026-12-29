@@ -8,8 +8,9 @@
 		"iamgabrieltv"
 	],
 	"contact": {
-		"homepage": "https://fabricmc.net/",
-		"sources": "https://github.com/FabricMC/fabric-example-mod"
+		"homepage": "https://modrinth.com/plugin/colorfulanvil",
+		"sources": "https://github.com/iamgabrieltv/ColorfulAnvil",
+		"issues": "https://github.com/iamgabrieltv/ColorfulAnvil/issues"
 	},
 	"license": "MIT",
 	"icon": "assets/colorfulanvil/icon.jpeg",
