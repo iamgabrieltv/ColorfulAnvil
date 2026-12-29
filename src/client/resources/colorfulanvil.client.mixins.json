@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "package": "dev.iamgabriel.colorfulanvil.client.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixins": [
+    "AnvilScreenMixin"
+  ]
+}
